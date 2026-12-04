@@ -1,0 +1,74 @@
+{
+  "name": "rulesguard-ai-security",
+  "displayName": "RulesGuard — AI Rules & Prompt-Injection Scanner (.cursorrules / CLAUDE.md / SKILL.md)",
+  "description": "100% local real-time security scanner for .cursorrules, .mdc, CLAUDE.md, AGENTS.md, SKILL.md & copilot-instructions.md. Detects invisible Unicode tag smuggling, BiDi Trojan Source, secret-exfiltration rules & prompt injection.",
+  "version": "1.0.0",
+  "publisher": "tablesnap-studio",
+  "license": "MIT",
+  "homepage": "https://tablesnappro.xyz/rulesguard.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dingrui19961202-web/rulesguard-vsx.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dingrui19961202-web/rulesguard-vsx/issues"
+  },
+  "icon": "icons/icon128.png",
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "cursorrules",
+    "claude",
+    "agents",
+    "skill",
+    "prompt-injection",
+    "ai-security",
+    "unicode",
+    "trojan-source",
+    "copilot",
+    "windsurf",
+    "cursor",
+    "security"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rulesguard.scanFile",
+        "title": "RulesGuard: Scan Current AI Rules File"
+      },
+      {
+        "command": "rulesguard.stripInvisible",
+        "title": "RulesGuard: Strip Hidden Unicode & BiDi Characters"
+      },
+      {
+        "command": "rulesguard.auditWorkspace",
+        "title": "RulesGuard Pro: Full Workspace AI Rules Audit & Report"
+      },
+      {
+        "command": "rulesguard.activatePro",
+        "title": "RulesGuard: Activate Studio All-Access Pro License"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "rulesguard.scanFile",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rulesguard.stripInvisible",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  }
+}
