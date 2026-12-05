@@ -1,8 +1,8 @@
 {
   "name": "rulesguard-ai-security",
-  "displayName": "RulesGuard — AI Rules & Prompt-Injection Scanner (.cursorrules / CLAUDE.md / SKILL.md)",
+  "displayName": "RulesGuard \u2014 AI Rules & Prompt-Injection Scanner (.cursorrules / CLAUDE.md / SKILL.md)",
   "description": "100% local real-time security scanner for .cursorrules, .mdc, CLAUDE.md, AGENTS.md, SKILL.md & copilot-instructions.md. Detects invisible Unicode tag smuggling, BiDi Trojan Source, secret-exfiltration rules & prompt injection.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "tablesnap-studio",
   "license": "MIT",
   "homepage": "https://tablesnappro.xyz/rulesguard.html",

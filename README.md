@@ -16,9 +16,9 @@ Stops **"Rules File Backdoor"** attacks before an AI coding assistant reads a cl
 - **`RG008` — Security & Approval Bypass Rules**: Flags `--dangerously-skip-permissions`, `--no-verify`, and auto-approve directives.
 - **1-Click Sanitizer**: `RulesGuard: Strip Hidden Unicode & BiDi Characters` removes stealth Unicode controls cleanly.
 
-## Pro Features (TableSnap Studio All-Access Pass — $29.99 Lifetime)
+## Pro Features (TableSnap Studio All-Access Pass — ~~$29.99~~ **$9.99 Early-Bird Lifetime** (all 9 tools, 5 devices) Lifetime)
 
 Unlock **Full Workspace AI Rules Audit & Markdown Compliance Reports** + all **9 TableSnap Studio Pro tools** with one lifetime license (zero subscriptions, up to 5 devices):
 
 - 🌐 Landing Page: https://tablesnappro.xyz/rulesguard.html
-- 💎 Studio All-Access Pass ($29.99 Lifetime): https://www.creem.io/payment/prod_6e65iaefnTEux23nBBGNTg
+- 💎 Studio All-Access Pass (~~$29.99~~ **$9.99 Early-Bird Lifetime** (all 9 tools, 5 devices) Lifetime): https://tablesnap-license.tablesnap-studio.workers.dev/buy?src=rulesguard

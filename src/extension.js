@@ -56,13 +56,22 @@ function activate(context) {
   }
 
   context.subscriptions.push(
-    vscode.commands.registerCommand("rulesguard.scanFile", () => {
+    vscode.commands.registerCommand("rulesguard.scanFile", async () => {
       const ed = vscode.window.activeTextEditor;
       if (!ed) return vscode.window.showInformationMessage("RulesGuard: Open an AI rules/prompt file first.");
       const res = evaluateDoc(ed.document, true);
-      vscode.window.showInformationMessage(
-        `RulesGuard (${res.file}): Score ${res.score}/100 — ${res.errors} critical, ${res.warnings} warning(s).`
-      );
+      const pro = await isProActive(context);
+      if (!pro && (res.errors > 0 || res.warnings > 0)) {
+        const pick = await vscode.window.showWarningMessage(
+          `RulesGuard (${res.file}): Score ${res.score}/100 — ${res.errors} critical, ${res.warnings} warning(s).`,
+          "Audit Full Repo AI Rules ($9.99 Pro)"
+        );
+        if (pick) vscode.env.openExternal(vscode.Uri.parse(ALL_ACCESS_URL));
+      } else {
+        vscode.window.showInformationMessage(
+          `RulesGuard (${res.file}): Score ${res.score}/100 — ${res.errors} critical, ${res.warnings} warning(s).`
+        );
+      }
     }),
 
     vscode.commands.registerCommand("rulesguard.stripInvisible", async () => {
@@ -86,11 +95,11 @@ function activate(context) {
       const pro = await isProActive(context);
       if (!pro) {
         const choice = await vscode.window.showInformationMessage(
-          "Full Workspace AI Rules Audit & Compliance Report requires TableSnap Studio All-Access Pro ($29.99 lifetime for all 9 tools).",
-          "Get Studio All-Access ($29.99)",
+          "Full Workspace AI Rules Audit & Compliance Report — Early-bird $9.99 lifetime (67% off $29.99, includes all 9 TableSnap Studio tools on 5 devices).",
+          "Unlock All 9 Tools ($9.99)",
           "Enter License Key"
         );
-        if (choice === "Get Studio All-Access ($29.99)") {
+        if (choice === "Unlock All 9 Tools ($9.99)") {
           vscode.env.openExternal(vscode.Uri.parse(ALL_ACCESS_URL));
         } else if (choice === "Enter License Key") {
           vscode.commands.executeCommand("rulesguard.activatePro");

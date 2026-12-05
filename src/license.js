@@ -2,8 +2,8 @@
 
 const https = require("https");
 
-const LICENSE_API = "https://tablesnap-license.tablesnap-studio.workers.dev/api/validate";
-const ALL_ACCESS_URL = "https://www.creem.io/payment/prod_6e65iaefnTEux23nBBGNTg";
+const LICENSE_API = "https://tablesnap-license.tablesnap-studio.workers.dev/activate";
+const ALL_ACCESS_URL = "https://tablesnap-license.tablesnap-studio.workers.dev/buy?src=rulesguard";
 const STORAGE_KEY = "rulesguard.proLicense";
 
 function postJson(urlStr, payload) {
