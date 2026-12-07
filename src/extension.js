@@ -8,13 +8,18 @@ const { isProActive, activateLicense, ALL_ACCESS_URL } = require("./license");
 function activate(context) {
   const diagnostics = vscode.languages.createDiagnosticCollection("rulesguard");
   const statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 94);
-  statusBar.command = "rulesguard.scanFile";
+  statusBar.command = "rulesguard.openMenu";
+  statusBar.text = "$(shield) RulesGuard";
+  statusBar.tooltip = "RulesGuard — AI Rules & Prompt-Injection Scanner (Click for Menu)";
+  statusBar.show();
   context.subscriptions.push(diagnostics, statusBar);
 
   function evaluateDoc(doc, force = false) {
     if (!doc || doc.uri.scheme !== "file") return null;
     if (!force && !isAiRuleFile(doc.fileName)) {
-      statusBar.hide();
+      statusBar.text = "$(shield) RulesGuard";
+      statusBar.backgroundColor = undefined;
+      statusBar.show();
       return null;
     }
     const res = scanContent(doc.getText(), path.basename(doc.fileName));
@@ -47,7 +52,11 @@ function activate(context) {
     vscode.workspace.onDidChangeTextDocument((e) => evaluateDoc(e.document)),
     vscode.window.onDidChangeActiveTextEditor((ed) => {
       if (ed) evaluateDoc(ed.document);
-      else statusBar.hide();
+      else {
+        statusBar.text = "$(shield) RulesGuard";
+        statusBar.backgroundColor = undefined;
+        statusBar.show();
+      }
     })
   );
 
@@ -119,6 +128,23 @@ function activate(context) {
       const md = buildMarkdownReport(results);
       const doc = await vscode.workspace.openTextDocument({ content: md, language: "markdown" });
       await vscode.window.showTextDocument(doc);
+    }),
+
+    vscode.commands.registerCommand("rulesguard.openMenu", async () => {
+      const pro = await isProActive(context);
+      const items = [
+        { label: "$(shield) Scan Active AI Rules / Prompt File", detail: "Free · Detect hidden Unicode smuggling, BiDi & prompt injection", cmd: "rulesguard.scanFile" },
+        { label: "$(sparkle) Strip Hidden Unicode & BiDi Characters", detail: "Free · Clean Trojan Source & invisible tag characters in 1 click", cmd: "rulesguard.stripInvisible" },
+        { label: `$(checklist) Full Workspace AI Rules Security Audit${pro ? "" : " · Pro"}`, detail: "Scan every .cursorrules, CLAUDE.md, AGENTS.md & SKILL.md", cmd: "rulesguard.auditWorkspace" },
+        pro
+          ? { label: "$(verified) TableSnap Studio Pro Active", detail: "All 9 developer tools unlocked", cmd: null }
+          : { label: "$(star-full) Unlock All 9 TableSnap Studio Tools — $9.99 Lifetime", detail: "67% off $29.99 · Early-bird lifetime license (5 devices)", cmd: "__buy" },
+        { label: "$(key) Activate Pro License Key", detail: "Already purchased? Paste your Creem license key", cmd: "rulesguard.activatePro" }
+      ];
+      const pick = await vscode.window.showQuickPick(items, { placeHolder: "RulesGuard — AI Rules & Prompt-Injection Security Scanner" });
+      if (!pick || !pick.cmd) return;
+      if (pick.cmd === "__buy") vscode.env.openExternal(vscode.Uri.parse(ALL_ACCESS_URL));
+      else vscode.commands.executeCommand(pick.cmd);
     }),
 
     vscode.commands.registerCommand("rulesguard.activatePro", async () => {
